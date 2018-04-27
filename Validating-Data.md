@@ -10,12 +10,12 @@ Types can specify one of several different validation levels:
 
  - `inherit`: uses the field's parent's validation level. This is the default for all types except the root record.
 
-By default all types use the validation policy "inherit", except for Record,
-which uses the default "error. This means that without any additional
+By default all types use the validation policy `inherit`, except for `Recor`d,
+which uses the default `error`. This means that without any additional
 confirmation, calling `.validate` with a record that doesn't conform will lead
-to an exception. However, you can also define more complex validation patterns.
+to a `DataValidationException` exception. 
 
-For example:
+You can also define more complex validation patterns. For example:
 
 ```python
 child = SubRecordType({
