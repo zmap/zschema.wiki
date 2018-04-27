@@ -16,7 +16,7 @@ r.validate({"field":False})
 Validation Policies
 -------------------
 
-Types can specify one of several different validation levels:
+Fields and types can specify one of several different validation levels (similar to how other field/type attributes are defined) by passing in one of the following values to `validation_policy`:
 
  - `error`: raise DataValidationException the first time a validation error occurs. This is the default for the root record.
 	
