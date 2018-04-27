@@ -1,5 +1,21 @@
 ZSchema can validate whether records confirm was a defined schema.
 
+In a simple example:
+```python
+r = Record({
+	"field":String(),
+})
+
+# executes successfully
+r.validate({"field":"hello world"})
+
+# raise DataValidationException
+r.validate({"field":False})
+
+```
+Validation Policies
+-------------------
+
 Types can specify one of several different validation levels:
 
  - `error`: raise DataValidationException the first time a validation error occurs. This is the default for the root record.
@@ -18,17 +34,17 @@ to a `DataValidationException` exception.
 You can also define more complex validation patterns. For example:
 
 ```python
-child = SubRecordType({
+Child = SubRecordType({
 	"myField":String()
 })
 
 record = Record({
-	"willError":child(validation_policy="error"),
-	"willWarn":child(validation_policy="warn"),
-	"willIgnore":child(validation_policy="ignore"),
+	"willError":Child(validation_policy="error"),
+	"willWarn":Child(validation_policy="warn"),
+	"willIgnore":Child(validation_policy="ignore"),
 	# These two cases are identical, because by default types inherit
-	"willInherit":child(),
-	"willInheritExplicitly":child(validation_policy="inherit"),
+	"willInherit":Child(),
+	"willInheritExplicitly":Child(validation_policy="inherit"),
 })
 
 ```
